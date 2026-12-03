@@ -1,4 +1,4 @@
-import products from "../../public/products.js";
+import { loadProducts } from "../lib/catalog.mjs";
 import { quote } from "../../public/pricing.js";
 
 export default async (req) => {
@@ -7,6 +7,9 @@ export default async (req) => {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) return fail("Checkout is not set up yet.", 500);
   let q;
+  let products;
+  try { products = await loadProducts(key); }
+  catch (e) { console.error(e.message); return fail("Checkout could not start. Please contact us.", 502); }
   try { const b = await req.json(); q = quote(b.items, products, b.delivery); }
   catch (e) { return fail(e.message); }
 

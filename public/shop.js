@@ -1,11 +1,16 @@
-import products from "./products.js";
 import { quote } from "./pricing.js";
 const $ = s => document.querySelector(s), money = c => "$" + (c / 100).toFixed(2);
 const el = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
 let cart = [];
 try { cart = JSON.parse(localStorage.getItem("cart")) || []; } catch {}
 if (new URLSearchParams(location.search).get("paid")) { cart = []; $("#msg").textContent = "Thank you! Your order has been received."; }
-cart = cart.filter(i => products.some(p => p.id === i.id && !p.soldOut && p.sizes.includes(i.size)));
+let products = [], loaded = false;
+try {
+  const r = await fetch("/api/products");
+  if (!r.ok) throw new Error();
+  products = await r.json(); loaded = true;
+} catch { $("#msg").textContent = "Products could not be loaded. Please refresh the page."; }
+if (loaded) cart = cart.filter(i => products.some(p => p.id === i.id && p.sizes.includes(i.size)));
 
 for (const p of products) {
   const card = el("div", "", "card");
@@ -19,6 +24,7 @@ for (const p of products) {
     draw(); b.textContent = "Added"; setTimeout(() => b.textContent = "Add to cart", 900);
   };
   card.append(el("h3", p.name), el("p", `${p.category} · ${money(p.price * 100)}`), size, b);
+  if (p.description) size.before(el("p", p.description));
   card.dataset.category = p.category;
   $("#products").append(card);
 }
@@ -48,7 +54,7 @@ function draw() {
   try { localStorage.setItem("cart", JSON.stringify(cart)); } catch {}
   $("#count").textContent = cart.reduce((s, i) => s + i.qty, 0);
   $("#items").replaceChildren(...cart.map((i, n) => {
-    const p = products.find(x => x.id === i.id), row = el("li", `${p.name}, ${i.size} × ${i.qty}  ${money(p.price * i.qty * 100)} `);
+    const p = products.find(x => x.id === i.id) || { name: "Item", price: 0 }, row = el("li", `${p.name}, ${i.size} × ${i.qty}  ${money(p.price * i.qty * 100)} `);
     const x = el("button", "Remove"); x.type = "button"; x.onclick = () => { cart.splice(n, 1); draw(); }; row.append(x); return row;
   }));
   const d = delivery(), pickup = d.method === "pickup";

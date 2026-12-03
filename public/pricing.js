@@ -9,7 +9,7 @@ export function quote(items, products, d) {
     const p = products.find(x => x.id === i.id);
     if (!p || p.soldOut || !p.sizes.includes(i.size)) throw new Error("An item in your cart is no longer available. Please remove it.");
     if (!Number.isInteger(i.qty) || i.qty < 1 || i.qty > 20) throw new Error("Quantity must be from 1 to 20.");
-    return { name: `${p.name} (${p.id}, ${i.size})`, cents: Math.round(p.price * 100), qty: i.qty };
+    return { name: `${p.name} (${i.size})`, cents: Math.round(p.price * 100), qty: i.qty };
   });
   const subtotal = lines.reduce((s, l) => s + l.cents * l.qty, 0);
   let shipping = 0, label = "Local pickup", province = "ON", address = null;
