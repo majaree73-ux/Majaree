@@ -19,8 +19,30 @@ for (const p of products) {
     draw(); b.textContent = "Added"; setTimeout(() => b.textContent = "Add to cart", 900);
   };
   card.append(el("h3", p.name), el("p", `${p.category} · ${money(p.price * 100)}`), size, b);
+  card.dataset.category = p.category;
   $("#products").append(card);
 }
+
+// Category arches open that category in the shop.
+const all = el("button", "Show all products"), none = el("p", "New pieces coming soon.", "sub");
+all.type = "button"; all.style.cssText = "display:block;margin:0 auto 24px";
+$("#products").before(all, none);
+function show(category) {
+  let n = 0;
+  for (const c of $("#products").children) { c.hidden = !!category && c.dataset.category !== category; if (!c.hidden) n++; }
+  $("#shop h2").textContent = category || "Shop";
+  all.hidden = !category; none.hidden = n > 0;
+}
+for (const arch of document.querySelectorAll(".arch")) {
+  const name = arch.querySelector("h3").textContent;
+  const open = () => { show(name); $("#shop").scrollIntoView(); };
+  arch.tabIndex = 0; arch.setAttribute("role", "button"); arch.style.cursor = "pointer";
+  arch.onclick = open;
+  arch.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
+}
+all.onclick = () => show();
+document.querySelectorAll('a[href="#shop"]').forEach(l => l.addEventListener("click", () => show()));
+show();
 const delivery = () => Object.fromEntries(new FormData($("#order")));
 function draw() {
   try { localStorage.setItem("cart", JSON.stringify(cart)); } catch {}
