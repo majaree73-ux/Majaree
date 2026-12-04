@@ -58,6 +58,7 @@ input,select,button{font:inherit;padding:10px;border:1px solid var(--line);margi
 
 [hidden]{display:none!important}
 nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
+header nav{display:flex;flex-wrap:wrap;justify-content:center;row-gap:4px}
 .fnav{margin:0}.fnav a{display:inline-block;margin:4px 10px;font-size:14px;text-decoration:none}.fnav a:hover{color:#fff}
 .page{padding:56px 0}.page .wrap{max-width:780px}.page h2{margin-bottom:6px}.page .upd{text-align:center;color:var(--mute);font-size:14px;margin:0 0 30px}
 .page h3{font-size:26px;color:var(--maroon);margin:28px 0 8px}.page p,.page li{margin:0 0 12px}.page ul{padding-left:22px;margin:0 0 14px}.page a{color:var(--maroon);text-decoration:underline}
@@ -70,12 +71,19 @@ nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
 .sg .note{margin:18px 0;font-size:12px;letter-spacing:.1em;color:var(--mute)}
 .sgf{display:flex;justify-content:space-between;border-top:1px solid var(--maroon);margin:0 -24px;padding:16px 24px;font-size:13px;letter-spacing:.12em}
 .contact{min-height:60vh}
+.tools{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 26px}.tools input{width:min(320px,100%)}
+.card>a{display:block;text-decoration:none}
+.detail{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:34px;align-items:start}.detail .main{width:100%;aspect-ratio:3/4;object-fit:contain;background:var(--tint)}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs button{padding:0;width:64px;height:84px;background:#fff}.thumbs img{width:100%;height:100%;object-fit:cover}
+.detail h1{color:var(--maroon);font-size:40px}.desc{white-space:pre-line}
+.wa{position:fixed;right:16px;bottom:16px;z-index:5;background:#0B6B50;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:500}
 </style>
 </head>
 <body>
 <div class="bar">Festive and wedding season pieces now available</div>
+<div id="thanks" role="status" hidden style="background:var(--tint);color:var(--maroon);text-align:center;padding:14px;font-weight:500">Thank you! Your order has been received.</div>
 <header class="top"><a class="name" href="#top">MAJAREE</a>
-<nav aria-label="Categories"><a href="#shop-sarees">Sarees</a><a href="#shop-kurtha">Kurtha</a><a href="#shop-anarkali">Anarkali</a><a href="#shop-jewellery">Jewellery</a><a href="#shop-menswear">Menswear</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav></header>
+<nav aria-label="Categories"><a href="#shop-sarees">Sarees</a><a href="#shop-kurtha">Kurtha</a><a href="#shop-anarkali">Anarkali</a><a href="#shop-jewellery">Jewellery</a><a href="#shop-menswear">Menswear</a><a href="#size-guide">Size Guide</a><a href="#faq">FAQ</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav></header>
 
 <div class="hero" id="top" data-view="home" role="img" aria-label="Majaree logo: gold peacock feather on black satin">
 <div class="logo"></div>
@@ -95,7 +103,9 @@ nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
 </div>
 </div></section>
 
-<section id="shop" data-view="home"><div class="wrap"><h2>Shop</h2><p class="sub">Add your favourites and check out together.</p><p id="filter" hidden></p><div class="grid" id="products"></div><p style="text-align:center;margin-top:32px"><a class="btn" style="background:var(--maroon);border-color:var(--maroon);color:#fff" href="#cart">View cart</a></p></div></section>
+<section id="new" data-view="home" hidden><div class="wrap"><h2>New Arrivals</h2><p class="sub">Our latest pieces.</p><div class="grid" id="arrivals"></div></div></section>
+<section id="product" data-view="product" hidden><div class="wrap" id="detail"></div></section>
+<section id="shop" data-view="home shop"><div class="wrap"><h2>Shop</h2><p class="sub">Add your favourites and check out together.</p><div class="tools"><input id="search" type="search" placeholder="Search products" aria-label="Search products"><select id="sort" aria-label="Sort products"><option value="new">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div><p id="filter" hidden></p><div class="grid" id="products"></div><p style="text-align:center;margin-top:32px"><a class="btn" style="background:var(--maroon);border-color:var(--maroon);color:#fff" href="#cart">View cart</a></p></div></section>
 <section id="cart" data-view="cart" hidden><div class="wrap"><h2>Your cart</h2><p style="text-align:center"><a href="#shop">&larr; Continue shopping</a></p><div><ul id="items"></ul></div>
 <form id="order"><label>Delivery method<select name="method"><option value="ship">Ship to me (Canada)</option><option value="pickup">Local pickup (we will contact you to arrange)</option></select></label>
 <fieldset id="address"><input name="name" placeholder="Full name" aria-label="Full name" required><input name="line1" placeholder="Street address" aria-label="Street address" required><input name="line2" placeholder="Unit (optional)" aria-label="Unit"><input name="city" placeholder="City" aria-label="City" required><select name="province" aria-label="Province"><option value="ON">Ontario</option><option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option></select><input name="postal" placeholder="Postal code" aria-label="Postal code" required></fieldset>
@@ -104,7 +114,7 @@ nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
 <div class="occ" id="occasions" data-view="home"><div class="wrap">
 <h2>Shop by occasion</h2>
 <p class="sub">Tell us the event and we will help you put the look together.</p>
-<div class="chips"><a href="#contact">Weddings</a><a href="#contact">Mehndi</a><a href="#contact">Eid</a><a href="#contact">Diwali</a><a href="#contact">Everyday</a></div>
+<div class="chips"><a href="#contact">Weddings</a><a href="#contact">Festive</a><a href="#contact">Everyday</a></div>
 </div></div>
 
 <section class="story" id="about" data-view="about" hidden><div class="wrap">
@@ -169,6 +179,24 @@ nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
 <p>Sizing can vary slightly by style. Send us your height and measurements at <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a> and we will help you choose the best fit before you order.</p>
 </div></section>
 
+<section id="faq" class="page" data-view="faq" hidden><div class="wrap">
+<h2>Frequently Asked Questions</h2>
+<h3>Where are you located?</h3>
+<p>We are based in Brampton, Ontario.</p>
+<h3>Where do you ship?</h3>
+<p>We ship within Canada. Local pickup is also available.</p>
+<h3>How long does it take to ship?</h3>
+<p>All orders are processed and shipped within 2 business days. Orders placed on weekends or holidays are processed the next business day. Delivery time after shipping depends on your location and the carrier.</p>
+<h3>How much is shipping?</h3>
+<p>$10 for Toronto (excluding Scarborough), North York, Etobicoke, Brampton, Mississauga and Vaughan; $15 for the rest of Ontario, including Scarborough; and $20 for the rest of Canada. Local pickup is free. Applicable taxes are added at checkout.</p>
+<h3>What is your return policy?</h3>
+<p>All sales are final, except for damaged, defective or wrong items sent in error. Contact us within 24 hours of receiving your order. Read our full <a href="#returns">Return &amp; Exchange Policy</a>.</p>
+<h3>How do I find my size?</h3>
+<p>See our <a href="#size-guide">Size Guide</a>. If you are unsure, send us your measurements before ordering.</p>
+<h3>How can I contact you?</h3>
+<p>Email <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a>, or message us on <a href="https://www.instagram.com/majaree__">Instagram @majaree__</a> or <a href="https://www.tiktok.com/@majaree___">TikTok @majaree___</a>. See our <a href="#contact">Contact page</a>.</p>
+</div></section>
+
 <section id="privacy" class="page" data-view="privacy" hidden><div class="wrap">
 <h2>Privacy Policy</h2><p class="upd">Last updated: December 4, 2026</p>
 <p>This Privacy Policy explains how Majaree (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses and discloses your personal information when you visit this website, place an order or contact us. By using the website, you agree to this policy.</p>
@@ -208,47 +236,24 @@ nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
 <h3>Contact</h3><p>Questions? Email <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a>.</p>
 </div></section>
 
-<footer><nav class="fnav"><a href="#about">About Us</a><a href="#size-guide">Size Guide</a><a href="#returns">Return &amp; Exchange Policy</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><a href="#contact">Contact Us</a></nav><p style="margin:10px 0 0">&copy; 2026 Majaree. All rights reserved.</p></footer>
+<footer><nav class="fnav"><a href="#about">About Us</a><a href="#size-guide">Size Guide</a><a href="#faq">FAQ</a><a href="#returns">Return &amp; Exchange Policy</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><a href="#contact">Contact Us</a></nav><p style="margin:10px 0 0">&copy; 2026 Majaree. All rights reserved.</p></footer>
 <script>
 (function(){
-var T={cart:'Your Cart',about:'About Us',returns:'Return & Exchange Policy','size-guide':'Size Guide',privacy:'Privacy Policy',terms:'Terms & Conditions',contact:'Contact Us'};
+var T={cart:'Your Cart',about:'About Us',returns:'Return & Exchange Policy','size-guide':'Size Guide',privacy:'Privacy Policy',terms:'Terms & Conditions',contact:'Contact Us',faq:'FAQ'};
 var base=document.title;
 function route(){
   var h=decodeURIComponent(location.hash.slice(1));
   var cat=h.indexOf('shop-')===0?h.slice(5):'';
-  if(cat)h='shop';
-  var v=T[h]?h:'home';
-  document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.getAttribute('data-view')!==v;});
-  document.querySelectorAll('header nav a').forEach(function(a){a.classList.toggle('on',v!=='home'&&a.getAttribute('href')==='#'+v);});
-  document.title=v==='home'?base:T[v]+' | Majaree';
-  applyFilter(cat);
+  var v=h.indexOf('product-')===0?'product':NAMES[cat]?'shop':T[h]?h:'home';
+  document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.getAttribute('data-view').split(' ').indexOf(v)<0;});
+  document.querySelectorAll('header nav a').forEach(function(a){a.classList.toggle('on',v!=='home'&&a.getAttribute('href')==='#'+(v==='shop'?h:v));});
+  document.title=v==='home'?base:(v==='product'?'Product':v==='shop'?NAMES[cat]:T[v])+' | Majaree';
   var el=v==='home'&&h?document.getElementById(h):null;
   if(el){el.scrollIntoView();}else{window.scrollTo(0,0);}
 }
-var KW={sarees:['saree','sari'],kurtha:['kurtha','kurta','suit'],anarkali:['anarkali'],jewellery:['jewel','earring','bangle','necklace','jhumka','hair','accessor'],menswear:['men','sherwani','kurta']};
 var NAMES={sarees:'Sarees',kurtha:'Kurtha/Suits',anarkali:'Anarkali',jewellery:'Jewellery',menswear:'Menswear'};
-var curCat='';
-function applyFilter(c){
-  if(c!==undefined)curCat=c;
-  var box=document.getElementById('products'),note=document.getElementById('filter');
-  if(!box||!note)return;
-  var cards=Array.prototype.slice.call(box.children);
-  cards.forEach(function(x){x.hidden=false;});
-  note.hidden=true;
-  if(!curCat||!KW[curCat])return;
-  var hit=0;
-  cards.forEach(function(x){
-    var t=(x.getAttribute('data-category')||x.textContent).toLowerCase();
-    var m=KW[curCat].some(function(k){return t.indexOf(k)>-1;});
-    if(curCat==='menswear'&&/women/.test(t)&&!x.getAttribute('data-category'))m=false;
-    x.hidden=!m;if(m)hit++;
-  });
-  note.hidden=false;
-  if(hit){note.innerHTML='Showing: '+NAMES[curCat]+' <a href="#shop">Show all</a>';}
-  else{cards.forEach(function(x){x.hidden=false;});note.innerHTML='No '+NAMES[curCat]+' listed yet. Message us to ask about stock. <a href="#shop">Show all</a>';}
-}
-new MutationObserver(function(){applyFilter();}).observe(document.getElementById('products'),{childList:true});
 window.addEventListener('hashchange',route);route();
+if(new URLSearchParams(location.search).get('paid'))document.getElementById('thanks').hidden=false;
 })();
 </script>
 <script type="module" src="shop.js"></script>

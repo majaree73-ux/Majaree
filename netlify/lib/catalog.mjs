@@ -19,7 +19,7 @@ export async function loadProducts(key) {
       const price = p.default_price;
       if (!category || !price?.active || price.currency !== "cad" || price.type !== "one_time" || !price.unit_amount) continue;
       const sizes = (m.sizes || "").split(",").map(s => s.trim()).filter(Boolean);
-      out.push({ id: p.id, name: p.name, description: p.description || "", category, price: price.unit_amount / 100, sizes: sizes.length ? sizes : ["One size"], image: p.images?.[0] || "" });
+      out.push({ id: p.id, name: p.name, description: p.description || "", category, price: price.unit_amount / 100, sizes: sizes.length ? sizes : ["One size"], image: p.images?.[0] || "", photos: (m.photos || "").split(",").map(s => s.trim()).filter(Boolean).map(f => "/images/" + encodeURIComponent(f)) });
     }
     after = d.has_more ? d.data.at(-1).id : "";
   } while (after);
