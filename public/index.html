@@ -29,7 +29,8 @@ section{padding:68px 0}
 h2{font-size:clamp(32px,5vw,46px);color:var(--maroon);text-align:center}
 .sub{text-align:center;color:var(--mute);margin:10px auto 40px;max-width:48ch}
 .arches{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:26px 20px}
-.arch{text-align:center}
+.arch{text-align:center;display:block;text-decoration:none;color:inherit;cursor:pointer}.arch:hover h3{color:var(--maroon)}.arch:hover i{transform:translateY(-4px)}.arch i{transition:transform .2s}
+#filter{text-align:center;margin:-18px 0 26px;color:var(--mute)}#filter a{margin-left:10px;color:var(--maroon)}
 .arch i{display:block;height:230px;border-radius:999px 999px 0 0;border:3px solid #fff;outline:2px solid var(--gold);outline-offset:0}
 .arch h3{font-size:24px;margin-top:14px}.arch p{margin:2px 0 0;font-size:14.5px;color:var(--mute)}
 .a1{background:radial-gradient(circle at 50% 100%,#C9962B 0 34px,transparent 35px),repeating-linear-gradient(90deg,#8B1A3F 0 12px,#6D1230 12px 24px)}
@@ -54,44 +55,59 @@ footer{background:#080808;color:#CDB98A;text-align:center;padding:24px 0;font-si
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:24px}.card img,.ph{width:100%;aspect-ratio:3/4;object-fit:cover;background:var(--tint)}.ph{display:grid;place-items:center;color:var(--mute)}.card h3{margin-top:10px}.card p{margin:2px 0 8px}
 input,select,button{font:inherit;padding:10px;border:1px solid var(--line);margin:3px 0}button{background:var(--maroon);color:#fff;cursor:pointer}button:disabled{opacity:.5}
 #order,#cart{max-width:560px;margin:0 auto}#order input,#order select{width:100%}fieldset{border:0;padding:0;margin:0}#msg{color:var(--maroon);font-weight:500}
+
+[hidden]{display:none!important}
+nav a.on{color:var(--maroon);border-bottom:2px solid var(--gold)}
+.fnav{margin:0}.fnav a{display:inline-block;margin:4px 10px;font-size:14px;text-decoration:none}.fnav a:hover{color:#fff}
+.page{padding:56px 0}.page .wrap{max-width:780px}.page h2{margin-bottom:6px}.page .upd{text-align:center;color:var(--mute);font-size:14px;margin:0 0 30px}
+.page h3{font-size:26px;color:var(--maroon);margin:28px 0 8px}.page p,.page li{margin:0 0 12px}.page ul{padding-left:22px;margin:0 0 14px}.page a{color:var(--maroon);text-decoration:underline}
+.page .sg{background:#fff;color:var(--maroon);border:1px solid var(--maroon);padding:30px 24px 0;max-width:520px;margin:0 auto 30px}
+.sg small{display:block;letter-spacing:.24em;font-weight:500;font-size:12px;color:var(--maroon)}
+.page .sg h3{font-size:clamp(46px,11vw,68px);color:var(--maroon);margin:4px 0 22px;font-weight:700}
+.tablewrap{overflow-x:auto}.sg table{width:100%;border-collapse:collapse;text-align:center}
+.sg th,.sg td{border:1px solid var(--maroon);padding:10px 6px}.sg thead th{font-size:13px;letter-spacing:.16em;font-weight:500}.sg tbody th{font-weight:700}
+.sg td{font-size:18px;font-weight:600}.sg td span{display:block;font-size:12px;font-weight:400;color:var(--mute)}
+.sg .note{margin:18px 0;font-size:12px;letter-spacing:.1em;color:var(--mute)}
+.sgf{display:flex;justify-content:space-between;border-top:1px solid var(--maroon);margin:0 -24px;padding:16px 24px;font-size:13px;letter-spacing:.12em}
+.contact{min-height:60vh}
 </style>
 </head>
 <body>
 <div class="bar">Festive and wedding season pieces now available</div>
 <header class="top"><a class="name" href="#top">MAJAREE</a>
-<nav><a href="#collections">Collections</a><a href="#occasions">Occasions</a><a href="#shop">Shop</a><a href="#cart">Cart (<span id="count">0</span>)</a><a href="#about">About</a><a href="#contact">Contact</a></nav></header>
+<nav aria-label="Categories"><a href="#shop-sarees">Sarees</a><a href="#shop-kurtha">Kurtha</a><a href="#shop-anarkali">Anarkali</a><a href="#shop-jewellery">Jewellery</a><a href="#shop-menswear">Menswear</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav></header>
 
-<div class="hero" id="top" role="img" aria-label="Majaree logo: gold peacock feather on black satin">
+<div class="hero" id="top" data-view="home" role="img" aria-label="Majaree logo: gold peacock feather on black satin">
 <div class="logo"></div>
 <p>South Asian clothing and accessories</p>
 <a class="btn fill" href="#shop">Shop now</a><a class="btn" href="#contact">Message us</a>
 </div>
 
-<section id="collections"><div class="wrap">
+<section id="collections" data-view="home"><div class="wrap">
 <h2>Shop by category</h2>
 <p class="sub">Message us to see what is in stock or to ask about a piece.</p>
 <div class="arches">
-<div class="arch"><i class="a1"></i><h3>Sarees</h3><p>Silk, cotton, festive</p></div>
-<div class="arch"><i class="a2"></i><h3>Anarkali</h3><p>Festive and party</p></div>
-<div class="arch"><i class="a3"></i><h3>Kurtha/Suits</h3><p>Everyday to formal</p></div>
-<div class="arch"><i class="a4"></i><h3>Menswear</h3><p>Kurtas and sherwanis</p></div>
-<div class="arch"><i class="a5"></i><h3>Accessories</h3><p>Earrings, bangles and hair accessories</p></div>
+<a class="arch" href="#shop-sarees"><i class="a1"></i><h3>Sarees</h3><p>Silk, cotton, festive</p></a>
+<a class="arch" href="#shop-anarkali"><i class="a2"></i><h3>Anarkali</h3><p>Festive and party</p></a>
+<a class="arch" href="#shop-kurtha"><i class="a3"></i><h3>Kurtha/Suits</h3><p>Everyday to formal</p></a>
+<a class="arch" href="#shop-menswear"><i class="a4"></i><h3>Menswear</h3><p>Kurtas and sherwanis</p></a>
+<a class="arch" href="#shop-jewellery"><i class="a5"></i><h3>Jewellery</h3><p>Earrings, bangles and more</p></a>
 </div>
 </div></section>
 
-<section id="shop"><div class="wrap"><h2>Shop</h2><p class="sub">Add your favourites and check out together.</p><div class="grid" id="products"></div></div></section>
-<section id="cart"><div class="wrap"><h2>Your cart</h2><div><ul id="items"></ul></div>
+<section id="shop" data-view="home"><div class="wrap"><h2>Shop</h2><p class="sub">Add your favourites and check out together.</p><p id="filter" hidden></p><div class="grid" id="products"></div><p style="text-align:center;margin-top:32px"><a class="btn" style="background:var(--maroon);border-color:var(--maroon);color:#fff" href="#cart">View cart</a></p></div></section>
+<section id="cart" data-view="cart" hidden><div class="wrap"><h2>Your cart</h2><p style="text-align:center"><a href="#shop">&larr; Continue shopping</a></p><div><ul id="items"></ul></div>
 <form id="order"><label>Delivery method<select name="method"><option value="ship">Ship to me (Canada)</option><option value="pickup">Local pickup (we will contact you to arrange)</option></select></label>
 <fieldset id="address"><input name="name" placeholder="Full name" aria-label="Full name" required><input name="line1" placeholder="Street address" aria-label="Street address" required><input name="line2" placeholder="Unit (optional)" aria-label="Unit"><input name="city" placeholder="City" aria-label="City" required><select name="province" aria-label="Province"><option value="ON">Ontario</option><option value="AB">Alberta</option><option value="BC">British Columbia</option><option value="MB">Manitoba</option><option value="NB">New Brunswick</option><option value="NL">Newfoundland and Labrador</option><option value="NS">Nova Scotia</option><option value="NT">Northwest Territories</option><option value="NU">Nunavut</option><option value="PE">Prince Edward Island</option><option value="QC">Quebec</option><option value="SK">Saskatchewan</option><option value="YT">Yukon</option></select><input name="postal" placeholder="Postal code" aria-label="Postal code" required></fieldset>
-<p id="totals"></p><button id="pay">Checkout</button><p id="msg" role="status"></p></form></div></section>
+<p id="totals"></p><p>All sales are final: no returns or exchanges, except for damaged, defective or wrong items sent in error. By checking out, you agree to our <a href="#returns">Return &amp; Exchange Policy</a>, <a href="#terms">Terms &amp; Conditions</a> and <a href="#privacy">Privacy Policy</a>.</p><button id="pay">Checkout</button><p id="msg" role="status"></p></form></div></section>
 
-<div class="occ" id="occasions"><div class="wrap">
+<div class="occ" id="occasions" data-view="home"><div class="wrap">
 <h2>Shop by occasion</h2>
 <p class="sub">Tell us the event and we will help you put the look together.</p>
 <div class="chips"><a href="#contact">Weddings</a><a href="#contact">Mehndi</a><a href="#contact">Eid</a><a href="#contact">Diwali</a><a href="#contact">Everyday</a></div>
 </div></div>
 
-<section class="story" id="about"><div class="wrap">
+<section class="story" id="about" data-view="about" hidden><div class="wrap">
 <h2>About Majaree</h2>
 <p class="kick">Tradition Meets Modern Trends Designed for Every Woman</p>
 <p class="intro">Founded in 2021 by Jasmine Bhandari in Brampton, Canada, Majaree was born from a deep passion for South Asian fashion and a simple mission: to make the latest ethnic wear effortlessly accessible, stylish, and tailored to fit.</p>
@@ -103,7 +119,7 @@ input,select,button{font:inherit;padding:10px;border:1px solid var(--line);margi
 <p class="sig">Jasmine Bhandari, Founder</p></blockquote>
 </div></section>
 
-<section id="why"><div class="wrap">
+<section id="why" data-view="about" hidden><div class="wrap">
 <h2>Why Majaree</h2>
 <p class="sub">A Brampton shop for South Asian fashion, chosen with care.</p>
 <div class="why">
@@ -113,8 +129,23 @@ input,select,button{font:inherit;padding:10px;border:1px solid var(--line);margi
 </div>
 </div></section>
 
-<section class="contact" id="contact"><div class="wrap">
-<h2>Contact</h2>
+<section id="returns" class="page" data-view="returns" hidden><div class="wrap">
+<h2>Return &amp; Exchange Policy</h2>
+<p><strong>All sales are final. No returns or exchanges.</strong></p>
+<p>All items are checked to ensure they are in good condition before shipping. The only exception is if you receive an item that is damaged, defective or incorrect due to our error.</p>
+<p>Change of mind, dislike of the item or its colour, and delivery timing concerns are not valid reasons for a refund or exchange.</p>
+<h3>Reporting a problem</h3>
+<p>Please inspect your order as soon as you receive it and contact us within 24 hours about any issue. If we approve your return, you must ship the item back to us within 24 hours of that approval.</p>
+<h3>Condition of returned items</h3>
+<p>Items must be unused, unwashed and in the same condition as when you received them. Exchanges are processed only after we receive the item and confirm that it meets these conditions. We reserve the right to reject returns that do not follow this policy.</p>
+<h3>Sale items</h3>
+<p>Clearance and discounted items are not eligible for refund or exchange.</p>
+<h3>Questions</h3>
+<p>We are happy to help. Email us at <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a>.</p>
+</div></section>
+
+<section class="contact" id="contact" data-view="contact" hidden><div class="wrap">
+<h2>Contact Us</h2>
 <p class="sub">Questions about a piece, sizing, or custom orders? Reach out.</p>
 <dl>
 <dt>Email</dt><dd><a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a></dd>
@@ -125,7 +156,101 @@ input,select,button{font:inherit;padding:10px;border:1px solid var(--line);margi
 <a class="btn" href="mailto:majaree73@gmail.com">Email us</a>
 </div></section>
 
-<footer>&copy; 2026 Majaree. All rights reserved.</footer>
+<section id="size-guide" class="page" data-view="size-guide" hidden><div class="wrap">
+<h2>Size Guide</h2><p class="upd">Measure yourself, then match your numbers to the chart.</p>
+<div class="sg"><small>MAJAREE</small><h3>Size Chart</h3>
+<div class="tablewrap"><table><thead><tr><th>SIZE</th><th>CHEST (INCHES)</th><th>WAIST (INCHES)</th></tr></thead><tbody><tr><th scope="row">XXS</th><td>32</td><td>26</td></tr><tr><th scope="row">XS</th><td>34</td><td>28</td></tr><tr><th scope="row">S</th><td>36</td><td>30</td></tr><tr><th scope="row">M</th><td>38</td><td>32</td></tr><tr><th scope="row">L</th><td>40</td><td>34</td></tr><tr><th scope="row">XL</th><td>42</td><td>36</td></tr><tr><th scope="row">XXL</th><td>44</td><td>38</td></tr></tbody></table></div>
+<p class="note">ALL MEASUREMENTS ARE IN INCHES</p>
+<div class="sgf"><b>@MAJAREE__</b><span aria-hidden="true">&#8600;</span></div></div>
+<h3>How to measure</h3>
+<ul><li><strong>Chest:</strong> wrap the tape around the fullest part of your chest, keeping it level and snug but not tight.</li>
+<li><strong>Waist:</strong> measure around the narrowest part of your waist, usually just above the navel.</li></ul>
+<h3>Between sizes or petite?</h3>
+<p>Sizing can vary slightly by style. Send us your height and measurements at <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a> and we will help you choose the best fit before you order.</p>
+</div></section>
+
+<section id="privacy" class="page" data-view="privacy" hidden><div class="wrap">
+<h2>Privacy Policy</h2><p class="upd">Last updated: December 4, 2026</p>
+<p>This Privacy Policy explains how Majaree (&ldquo;we&rdquo;, &ldquo;us&rdquo;) collects, uses and discloses your personal information when you visit this website, place an order or contact us. By using the website, you agree to this policy.</p>
+<h3>Changes to this policy</h3><p>We may update this policy from time to time. The latest version will be posted here with a new &ldquo;Last updated&rdquo; date.</p>
+<h3>Information we collect</h3>
+<ul><li><strong>Contact and order details:</strong> your name, email, delivery address, phone number (if provided) and the items you order.</li>
+<li><strong>Payment information:</strong> payments are handled by our payment processor. We do not store full card numbers.</li>
+<li><strong>Shopping information:</strong> items you view or add to your cart.</li>
+<li><strong>Messages:</strong> anything you send us by email or social media.</li>
+<li><strong>Usage data:</strong> device, browser, IP address and pages viewed, collected through cookies and similar technologies.</li></ul>
+<h3>How we use your information</h3>
+<ul><li>To process and deliver orders, or arrange local pickup.</li><li>To communicate about orders, returns and support requests.</li><li>To prevent fraud and keep the website secure.</li><li>To improve our website and products.</li><li>To send promotions, only with your consent. You can unsubscribe at any time.</li><li>To meet legal and tax obligations.</li></ul>
+<h3>Cookies</h3><p>We may use cookies and similar browser storage to keep items in your cart and understand how the website is used. You can block or delete cookies in your browser settings, but some features, such as checkout, may stop working.</p>
+<h3>Who we share it with</h3><p>We share information only with service providers that help us run the store (such as website hosting, payment processing, delivery, analytics and email), with authorities when the law requires it, and in connection with a sale or restructuring of our business. We do not sell your personal information.</p>
+<h3>Third-party links</h3><p>Our website links to sites such as Instagram and TikTok. We are not responsible for their privacy practices.</p>
+<h3>Children</h3><p>Our website is not intended for children and we do not knowingly collect their information. If you believe a child has given us personal information, contact us and we will delete it.</p>
+<h3>Security and retention</h3><p>We use reasonable safeguards, but no system is completely secure. We keep information only as long as needed for orders, legal and tax requirements, and resolving disputes.</p>
+<h3>Your rights</h3><p>You may ask to access the personal information we hold about you, correct it, withdraw your consent, or request deletion where the law allows. We may need to verify your identity first.</p>
+<h3>Complaints</h3><p>Please contact us first. You may also contact the Office of the Privacy Commissioner of Canada.</p>
+<h3>Where information is processed</h3><p>Some of our service providers may store or process information outside Canada, including in the United States, where privacy laws may differ.</p>
+<h3>Contact</h3><p>Majaree, Brampton, Ontario, Canada. Email <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a>.</p>
+</div></section>
+
+<section id="terms" class="page" data-view="terms" hidden><div class="wrap">
+<h2>Terms &amp; Conditions</h2><p class="upd">Last updated: December 4, 2026</p>
+<p>This website is operated by Majaree (&ldquo;we&rdquo;, &ldquo;us&rdquo;). By visiting the website or buying from us, you agree to these terms, our <a href="#returns">Return &amp; Exchange Policy</a> and our <a href="#privacy">Privacy Policy</a>. If you do not agree, please do not use the website.</p>
+<h3>Using the store</h3><p>You must be of legal age in your province to place an order, or have a parent or guardian do so. You agree to use the website only for lawful purposes. We may refuse service to anyone at our discretion.</p>
+<h3>Products and accuracy</h3><p>We try to display colours and details accurately, but screens vary, so actual colours may differ slightly. Please check the <a href="#size-guide">Size Guide</a> before ordering. Product descriptions, prices and availability may change without notice, and quantities may be limited.</p>
+<h3>Orders and payment</h3><p>Placing an order is an offer to buy. We may accept, limit or cancel any order, for example because of a pricing error, stock issue or suspected fraud, and will refund any payment taken for a cancelled order. You agree to provide accurate billing and delivery details. Taxes and delivery charges are shown at checkout.</p>
+<h3>Shipping and pickup</h3><p>We ship within Canada, or you may choose local pickup, which we will contact you to arrange. Delivery times are estimates and are not guaranteed. Carrier delays are outside our control. Please make sure your delivery address is correct.</p>
+<h3>Returns</h3><p>All sales are final, with the exceptions set out in our <a href="#returns">Return &amp; Exchange Policy</a>.</p>
+<h3>Intellectual property</h3><p>The Majaree name, logo, text, images and design of this website belong to us or our licensors. You may not copy, reproduce or use them for commercial purposes without our written permission.</p>
+<h3>Prohibited uses</h3><p>You may not misuse the website, attempt to gain unauthorised access, introduce harmful code, or use it to infringe anyone&rsquo;s rights.</p>
+<h3>Disclaimer and limitation of liability</h3><p>The website and products are provided as described, and to the extent permitted by law we are not liable for indirect or consequential losses arising from your use of the website or products. Nothing in these terms limits rights you have under applicable consumer protection laws.</p>
+<h3>Governing law</h3><p>These terms are governed by the laws of the Province of Ontario and the federal laws of Canada that apply there.</p>
+<h3>Changes</h3><p>We may update these terms at any time. The version posted here applies from the date shown above.</p>
+<h3>Contact</h3><p>Questions? Email <a href="mailto:majaree73@gmail.com">majaree73@gmail.com</a>.</p>
+</div></section>
+
+<footer><nav class="fnav"><a href="#about">About Us</a><a href="#size-guide">Size Guide</a><a href="#returns">Return &amp; Exchange Policy</a><a href="#privacy">Privacy Policy</a><a href="#terms">Terms &amp; Conditions</a><a href="#contact">Contact Us</a></nav><p style="margin:10px 0 0">&copy; 2026 Majaree. All rights reserved.</p></footer>
+<script>
+(function(){
+var T={cart:'Your Cart',about:'About Us',returns:'Return & Exchange Policy','size-guide':'Size Guide',privacy:'Privacy Policy',terms:'Terms & Conditions',contact:'Contact Us'};
+var base=document.title;
+function route(){
+  var h=decodeURIComponent(location.hash.slice(1));
+  var cat=h.indexOf('shop-')===0?h.slice(5):'';
+  if(cat)h='shop';
+  var v=T[h]?h:'home';
+  document.querySelectorAll('[data-view]').forEach(function(e){e.hidden=e.getAttribute('data-view')!==v;});
+  document.querySelectorAll('header nav a').forEach(function(a){a.classList.toggle('on',v!=='home'&&a.getAttribute('href')==='#'+v);});
+  document.title=v==='home'?base:T[v]+' | Majaree';
+  applyFilter(cat);
+  var el=v==='home'&&h?document.getElementById(h):null;
+  if(el){el.scrollIntoView();}else{window.scrollTo(0,0);}
+}
+var KW={sarees:['saree','sari'],kurtha:['kurtha','kurta','suit'],anarkali:['anarkali'],jewellery:['jewel','earring','bangle','necklace','jhumka','hair','accessor'],menswear:['men','sherwani','kurta']};
+var NAMES={sarees:'Sarees',kurtha:'Kurtha/Suits',anarkali:'Anarkali',jewellery:'Jewellery',menswear:'Menswear'};
+var curCat='';
+function applyFilter(c){
+  if(c!==undefined)curCat=c;
+  var box=document.getElementById('products'),note=document.getElementById('filter');
+  if(!box||!note)return;
+  var cards=Array.prototype.slice.call(box.children);
+  cards.forEach(function(x){x.hidden=false;});
+  note.hidden=true;
+  if(!curCat||!KW[curCat])return;
+  var hit=0;
+  cards.forEach(function(x){
+    var t=(x.getAttribute('data-category')||x.textContent).toLowerCase();
+    var m=KW[curCat].some(function(k){return t.indexOf(k)>-1;});
+    if(curCat==='menswear'&&/women/.test(t)&&!x.getAttribute('data-category'))m=false;
+    x.hidden=!m;if(m)hit++;
+  });
+  note.hidden=false;
+  if(hit){note.innerHTML='Showing: '+NAMES[curCat]+' <a href="#shop">Show all</a>';}
+  else{cards.forEach(function(x){x.hidden=false;});note.innerHTML='No '+NAMES[curCat]+' listed yet. Message us to ask about stock. <a href="#shop">Show all</a>';}
+}
+new MutationObserver(function(){applyFilter();}).observe(document.getElementById('products'),{childList:true});
+window.addEventListener('hashchange',route);route();
+})();
+</script>
 <script type="module" src="shop.js"></script>
 </body>
 </html>
